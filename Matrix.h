@@ -1,8 +1,9 @@
-
-void MatrixAdd(Matrix* a, Matrix* b, Matrix* c)
-void MatrixTranspose(Matrix* a, Matrix* b)
-void MatrixMultiply(Matrix* a, Matrix* b, Matrix* c)
-void MatrixInverse(Matrix* a, Matrix* b)
-void MatrixElementwiseMult(Matrix* a, Matrix* b, Matrix* c)
-void MatrixPseudoinverse3X3(Matrix* a, Matrix* b)
-
+void MatrixTranspose(float* matrixa,float* result);
+void MatrixMultiplication(float* matrixa, float* matrixb, float* result);
+void MatrixAdd(float* matrixa, float* matrixb, float* result);\
+void MatrixElementWiseMultiplication(float* matrixa, float* matrixb, float* result);
+void MatrixDet2X2(float* matrixa, float* result);
+void MatrixDet3X3(float* matrixa, float* result);
+void MatrixAdjoint3X3(float* matrixa, float* result);
+void MatrixInverse3X3(float* matrixa, float* result);
+void MatrixPseudoInverse3X3(float* matrixa, float* result);
