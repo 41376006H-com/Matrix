@@ -104,3 +104,21 @@ void MatrixInverse3X3(float* matrixa, float* result){
         result[i] = adj[i] / det;
     }
 }
+
+/*
+ * MatrixPseudoInverse3X3: Moore-Penrose pseudo-inverse of a 3x3 matrix
+ * with full rank, computed as A^+ = (A^T * A)^-1 * A^T.
+ * For an invertible square matrix this equals the ordinary inverse.
+ * Note: if A is singular, A^T*A is also singular and MatrixInverse3X3
+ * will report the error and leave the result untouched.
+ */
+void MatrixPseudoInverse3X3(float* matrixa, float* result){
+    float at[9];       /* A^T */
+    float ata[9];      /* A^T * A */
+    float ataInv[9];   /* (A^T * A)^-1 */
+
+    MatrixTranspose(matrixa, at);
+    MatrixMultiplication(at, matrixa, ata);
+    MatrixInverse3X3(ata, ataInv);
+    MatrixMultiplication(ataInv, at, result);
+}
