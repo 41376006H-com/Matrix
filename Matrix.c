@@ -1,5 +1,5 @@
 #include "Matrix.h"
-
+#include <stdio.h>
 #define MATRIX_SIZE 3
 
 /*
