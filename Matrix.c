@@ -25,3 +25,18 @@ void MatrixAdjoint3X3(float* matrixa, float* result){
     result[7] = -(matrixa[0] * matrixa[7] - matrixa[1] * matrixa[6]);
     result[8] =  (matrixa[0] * matrixa[4] - matrixa[1] * matrixa[3]);
 }
+
+void MatrixInverse3X3(float* matrixa, float* result){
+    // Calculate the inverse of a 3x3 matrix
+    float det;
+    MatrixDet3X3(matrixa, &det);
+    if(det == 0){
+        printf("Matrix is singular and cannot be inverted.\n");
+        return;
+    }
+    float adj[9];
+    MatrixAdjoint3X3(matrixa, adj);
+    for(int i = 0; i < 9; i++){
+        result[i] = adj[i] / det;
+    }
+}
